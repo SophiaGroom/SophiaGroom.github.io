@@ -32,6 +32,7 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -130,6 +131,8 @@ main {
 }
 
 .site-nav a {
+  display: block;
+  line-height: 1.5;
   color: rgba(194, 212, 217, 0.78);
   text-decoration: none;
   position: relative;
@@ -156,6 +159,18 @@ main {
 .site-nav a:hover::after,
 .site-nav a[aria-current="page"]::after {
   transform: scaleX(1);
+}
+
+@media (min-width: 701px) {
+  .site-nav a {
+    inline-size: 4.75rem;
+    text-align: center;
+  }
+
+  .site-nav a::after {
+    inset-inline: 0.6rem;
+    width: auto;
+  }
 }
 
 .hero {
@@ -620,7 +635,9 @@ main {
 .resume-frame {
   display: block;
   width: 100%;
+  max-width: 960px;
   height: auto;
+  margin-inline: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: #fff;
