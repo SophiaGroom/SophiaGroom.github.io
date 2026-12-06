@@ -621,7 +621,6 @@ main {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 612 / 824;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: #fff;
