@@ -618,8 +618,10 @@ main {
 }
 
 .resume-frame {
+  display: block;
   width: 100%;
-  min-height: 70vh;
+  height: auto;
+  aspect-ratio: 612 / 824;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: #fff;
@@ -803,9 +805,6 @@ main {
     gap: 1.1rem 1.6rem;
   }
 
-  .resume-frame {
-    min-height: 55vh;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
