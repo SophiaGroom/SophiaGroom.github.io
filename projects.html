@@ -35,13 +35,24 @@
         <section class="game-stack" aria-label="Games">
             <div class="game-pair" aria-label="Unity games">
                 <article class="game-card reveal" id="hunger-games">
-                    <div class="play-slot play-slot-lg" data-play-slot="unity-hunger-games">
-                        Playable build coming December 4
+                    <div class="game-embed" data-play-slot="unity-hunger-games">
+                        <iframe
+                            id="election-day-frame"
+                            class="game-frame"
+                            title="The Hunger Games: Election Day"
+                            src="games/election-day/index.html"
+                            allow="fullscreen; gamepad; autoplay"
+                            allowfullscreen
+                            loading="lazy"
+                        ></iframe>
+                        <div class="game-embed-actions">
+                            <button class="button button-solid" type="button" data-fullscreen-frame="election-day-frame" data-fullscreen-message="election-day-fullscreen">Enter fullscreen</button>
+                            <a class="button button-ghost game-open-link" href="games/election-day/index.html" target="_blank" rel="noopener noreferrer">Open game page</a>
+                        </div>
                     </div>
                     <div class="game-copy">
                         <p class="game-engine">Unity</p>
                         <h2>The Hunger Games: Election Day</h2>
-                        <p class="game-blurb">In progress — finishing by December 4.</p>
                     </div>
                 </article>
 
@@ -57,7 +68,7 @@
                             loading="lazy"
                         ></iframe>
                         <div class="game-embed-actions">
-                            <button class="button button-solid" type="button" id="rage-room-fullscreen">Enter fullscreen</button>
+                            <button class="button button-solid" type="button" data-fullscreen-frame="rage-room-frame" data-fullscreen-message="rage-room-fullscreen">Enter fullscreen</button>
                             <a class="button button-ghost game-open-link" href="games/rage-room/index.html" target="_blank" rel="noopener noreferrer">Open game page</a>
                         </div>
                     </div>
@@ -109,22 +120,23 @@
 
     <script src="script.js" defer></script>
     <script>
-      document.getElementById("rage-room-fullscreen")?.addEventListener("click", () => {
-        const frame = document.getElementById("rage-room-frame");
-        if (!frame) return;
+      document.querySelectorAll("[data-fullscreen-frame]").forEach((button) => {
+        button.addEventListener("click", async () => {
+          const frame = document.getElementById(button.dataset.fullscreenFrame);
+          const requestFullscreen =
+            frame.requestFullscreen || frame.webkitRequestFullscreen || frame.msRequestFullscreen;
 
-        const requestFs =
-          frame.requestFullscreen ||
-          frame.webkitRequestFullscreen ||
-          frame.msRequestFullscreen;
+          if (requestFullscreen) {
+            try {
+              await requestFullscreen.call(frame);
+              return;
+            } catch (error) {
+              // Fall back to the Unity player's fullscreen handler.
+            }
+          }
 
-        if (requestFs) {
-          requestFs.call(frame).catch(() => {
-            frame.contentWindow?.postMessage("rage-room-fullscreen", "*");
-          });
-        } else {
-          frame.contentWindow?.postMessage("rage-room-fullscreen", "*");
-        }
+          frame.contentWindow?.postMessage(button.dataset.fullscreenMessage, window.location.origin);
+        });
       });
     </script>
 </body>
