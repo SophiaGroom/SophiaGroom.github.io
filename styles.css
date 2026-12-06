@@ -478,6 +478,12 @@ main {
 .game-card {
   display: grid;
   gap: 0.9rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.game-card-featured h2 {
+  font-size: clamp(1.9rem, 4vw, 3rem);
 }
 
 .play-slot {
@@ -519,6 +525,10 @@ main {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: #1a2a2e;
+}
+
+.game-card-featured .game-frame {
+  min-height: 0;
 }
 
 .game-frame-square {
