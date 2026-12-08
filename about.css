@@ -7,13 +7,12 @@
 .intro-portrait { width: 100%; aspect-ratio: 4 / 5; max-height: 560px; object-fit: cover; object-position: center 64%; }
 .photo-notes { border-top: 1px solid var(--line-strong); padding-top: clamp(1.65rem, 5vw, 3rem); }
 .photo-notes h2, .my-story h2 { margin: 0; color: var(--ink); font: 600 clamp(2rem, 4.4vw, 3.15rem)/1.05 var(--font-display); letter-spacing: -.045em; }
-.photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2rem); margin-top: 1.5rem; }
+.photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2rem); margin-top: 1.5rem; }
 .photo-stack { min-width: 0; padding: .75rem .75rem .55rem; background: var(--scrap); border: 1px solid var(--line); box-shadow: 0 6px 20px #263c4212; }
 .photo-stack h3 { margin: .05rem 0 .6rem; font: 600 1.3rem/1.2 var(--font-display); color: var(--ink); }
 .photo-button { display: block; width: 100%; border: 0; padding: 0; background: var(--sage); cursor: pointer; overflow: hidden; aspect-ratio: 4 / 3; }
 .photo-button img { width: 100%; height: 100%; object-fit: cover; }
 [aria-labelledby="travel-title"] .photo-button img,
-[aria-labelledby="art-title"] .photo-button img,
 [aria-labelledby="photography-title"] .photo-button img { object-fit: contain; }
 .photo-button img[hidden] { display: none; }
 .photo-controls { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding-top: .45rem; }
@@ -39,3 +38,8 @@
 @media (max-width: 520px) {
   .photo-grid { grid-template-columns: 1fr; }
 }
+
+.photo-stack { display: flex; flex-direction: column; }
+.photo-stack .photo-button { margin-top: auto; }
+.photo-stack .photo-button { aspect-ratio: 3 / 4; }
+[aria-labelledby="art-title"] .photo-button img { object-fit: contain; }
