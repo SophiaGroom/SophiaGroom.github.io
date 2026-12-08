@@ -790,7 +790,7 @@ main {
   }
 
   .site-header {
-    position: relative;
+    z-index: 2;
   }
 
   .site-nav {
