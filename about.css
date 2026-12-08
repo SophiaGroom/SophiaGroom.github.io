@@ -26,12 +26,15 @@
 .story-copy p { max-width: 54ch; line-height: 1.65; margin: .9rem 0; }
 .story-copy a { font-weight: 650; }
 .story-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; align-items: start; }
+.story-photos-childhood { width: min(100%, 23rem); }
+.story-photos-childhood img { aspect-ratio: 3 / 4; object-fit: cover; }
+.story-photos-childhood figure:first-child img { object-position: center 65%; }
 .story-photos-wide { grid-template-columns: 1fr; }
 .story-photos figure { margin: 0; padding: .45rem; background: var(--scrap); border: 1px solid var(--line); }
 .story-photos img { display: block; width: 100%; height: auto; }
 .story-photos-china img { aspect-ratio: 1; object-fit: cover; }
 .story-photos-china figure:first-child img { object-position: 54% 43%; }
-.story-photos-china figure:nth-child(2) img { object-position: right center; }
+.story-photos-china figure:nth-child(2) img { object-position: left center; }
 .story-photos-china figure:nth-child(3) img { object-position: 47% center; }
 @media (max-width: 700px) {
   .about-intro, .story-chapter { grid-template-columns: 1fr; }
