@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css?v=20261206-header">
+    <link rel="stylesheet" href="about.css">
 </head>
 <body>
     <header class="site-header">
@@ -25,16 +26,60 @@
         </nav>
     </header>
 
-    <main class="page">
-        <header class="page-intro reveal">
-            <h1>About me</h1>
-            <p>Personal story coming soon — this section is reserved for writing I’ll add later.</p>
-        </header>
-
-        <div class="about-placeholder reveal" aria-label="About content placeholder">
-            <p><!-- Leave blank for now — Sophia will write this later. --></p>
-        </div>
-    </main>
+    <main class="page about-page">
+  <section class="about-intro" aria-labelledby="intro-title">
+    <div class="intro-copy">
+      <h1 id="intro-title">Hi! I'm<br>Sophia.</h1>
+      <p>I'm a student in a dual degree program with Duke University and Duke Kunshan University. I'm always up for an adventure, and I'm not afraid to fail. Click through the photos below to get to know me a little better.</p>
+    </div>
+    <img class="intro-portrait" src="images/about/photo-01.webp" alt="Sophia smiling in front of a stone arch at Duke">
+  </section>
+  <section class="photo-notes" aria-labelledby="photo-title">
+    <h2 id="photo-title">From my camera roll</h2>
+    <div class="photo-grid">
+    <section class="photo-stack" aria-labelledby="travel-title">
+      <h3 id="travel-title">I love to travel!</h3>
+      <button type="button" class="photo-button" data-step="1" aria-label="Next I love to travel! photo"><img src="images/about/photo-02.webp" alt="Sophia overlooking the ocean and a blue-domed church in Greece" loading="lazy"><img src="images/about/photo-03.webp" alt="Sophia smiling by the New York waterfront" loading="lazy" hidden><img src="images/about/photo-04.webp" alt="Sophia among illuminated billboards at night" loading="lazy" hidden><img src="images/about/photo-05.webp" alt="Two people kayaking among limestone islands" loading="lazy" hidden><img src="images/about/photo-06.webp" alt="A cobblestone street with red rooftops and a church tower" loading="lazy" hidden><img src="images/about/photo-07.webp" alt="Sophia standing on a beach below a green mountain" loading="lazy" hidden><img src="images/about/photo-08.webp" alt="Orange and blue hot spring beneath a clear sky" loading="lazy" hidden><img src="images/about/photo-09.webp" alt="Sophia in front of the Eiffel Tower" loading="lazy" hidden><img src="images/about/photo-10.webp" alt="Sophia with colorful birds on a garden bridge" loading="lazy" hidden><img src="images/about/photo-11.webp" alt="Sophia smiling beside a monkey" loading="lazy" hidden><img src="images/about/photo-12.webp" alt="Sophia posing between two elephants" loading="lazy" hidden><img src="images/about/photo-13.webp" alt="Sophia beside a rocky coastline" loading="lazy" hidden><img src="images/about/photo-14.webp" alt="Sophia posing beside a moai" loading="lazy" hidden><img src="images/about/photo-15.webp" alt="Sophia jumping on the Great Wall" loading="lazy" hidden><img src="images/about/photo-16.webp" alt="Two people in helmets beneath a colorful rock wall" loading="lazy" hidden><img src="images/about/photo-18.webp" alt="Sophia standing below a waterfall surrounded by greenery" loading="lazy" hidden><img src="images/about/photo-19.webp" alt="Sophia sitting in a grassy field with moai in the distance" loading="lazy" hidden></button>
+      <div class="photo-controls">
+        <button type="button" data-step="-1" aria-label="Previous I love to travel! photo">←</button>
+        <span class="photo-position" aria-live="polite" aria-atomic="true">1 / 17</span>
+        <button type="button" data-step="1" aria-label="Next I love to travel! photo">→</button>
+      </div>
+    </section>
+    
+    
+    
+    </div>
+  </section>
+  <section class="my-story" aria-labelledby="story-title">
+    <h2 id="story-title">My story</h2>
+    <div class="story-chapter">
+      <div class="story-copy">
+        <h3>Growing up in Utah</h3>
+        <p>I grew up in Highland, Utah, learning to code from my dad and brothers. I started learning Mandarin Chinese when I was five, and I’ve loved theatre and performing for as long as I can remember.</p>
+        <p>My family took trips together whenever we could, and my grandpa is a big reason I still love traveling. He’s always up for an adventure. There’s even a photo of him carrying me in a backpack on a hike when I was little. I’m also an aunt to two nieces, which is one of my favorite things to be.</p>
+        <a href="https://ronnieadventures.com">Read Ronnie’s Adventures ↗</a>
+      </div>
+      
+    </div>
+    <div class="story-chapter">
+      <div class="story-copy">
+        <h3>Moving to China</h3>
+        <p>I finished my associate degree at Utah Valley University by the time I graduated high school. Then I moved to China for college at Duke Kunshan University. After years of studying Mandarin, I finally got to use it in everyday life.</p>
+        <p>At DKU, I study Computation and Design on the Computer Science track. Building games and working through tougher programming assignments made me want to keep seeing what I could build. I’m also president of Four Tones Musical Club, I’m in a band, and I still take every chance I get to travel.</p>
+      </div>
+      
+    </div>
+    <div class="story-chapter">
+      <div class="story-copy">
+        <h3>Right now at Duke</h3>
+        <p>I’m currently spending the semester at Duke University in Durham, North Carolina. If you’re curious about what I’ve been making, my Projects page has some of my games and coursework, from building a 2D game in Unity to implementing RSA.</p>
+        <a href="projects.html">See my projects →</a>
+      </div>
+      
+    </div>
+  </section>
+</main>
 
     <footer class="site-footer">
         <p>&copy; <span data-year></span> Sophia Groom</p>
@@ -42,5 +87,6 @@
     </footer>
 
     <script src="script.js" defer></script>
+    <script src="about.js" defer></script>
 </body>
 </html>

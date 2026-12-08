@@ -1,0 +1,41 @@
+
+/* About page prototype */
+.about-page { --scrap: #fffaf0; --sage: #e3e8dc; --ink: #263c42; }
+.about-intro { display: grid; grid-template-columns: 1fr .85fr; gap: clamp(1.5rem, 7vw, 6rem); align-items: center; padding: .8rem 0 clamp(2.5rem, 6vw, 5rem); }
+.intro-copy h1 { margin: 0; font: 600 clamp(3.8rem, 8.5vw, 7.8rem)/1.02 var(--font-display); letter-spacing: -.038em; color: var(--ink); }
+.intro-copy p { max-width: 39ch; margin: 1.45rem 0 0; font-size: clamp(1.08rem, 1.9vw, 1.3rem); line-height: 1.5; }
+.intro-portrait { width: 100%; aspect-ratio: 4 / 5; max-height: 560px; object-fit: cover; object-position: center 64%; }
+.photo-notes { border-top: 1px solid var(--line-strong); padding-top: clamp(1.65rem, 5vw, 3rem); }
+.photo-notes h2, .my-story h2 { margin: 0; color: var(--ink); font: 600 clamp(2rem, 4.4vw, 3.15rem)/1.05 var(--font-display); letter-spacing: -.045em; }
+.photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2rem); margin-top: 1.5rem; }
+.photo-stack { min-width: 0; padding: .75rem .75rem .55rem; background: var(--scrap); border: 1px solid var(--line); box-shadow: 0 6px 20px #263c4212; }
+.photo-stack h3 { margin: .05rem 0 .6rem; font: 600 1.3rem/1.2 var(--font-display); color: var(--ink); }
+.photo-button { display: block; width: 100%; border: 0; padding: 0; background: var(--sage); cursor: pointer; overflow: hidden; aspect-ratio: 4 / 3; }
+.photo-button img { width: 100%; height: 100%; object-fit: cover; }
+[aria-labelledby="travel-title"] .photo-button img,
+[aria-labelledby="art-title"] .photo-button img,
+[aria-labelledby="photography-title"] .photo-button img { object-fit: contain; }
+.photo-button img[hidden] { display: none; }
+.photo-controls { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding-top: .45rem; }
+.photo-controls button { display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 1px solid var(--line-strong); border-radius: 50%; background: transparent; color: var(--ink); font-size: 1.25rem; cursor: pointer; }
+.photo-controls button:hover { background: var(--sage); }
+.photo-position { color: var(--text-soft); font-variant-numeric: tabular-nums; font-size: .9rem; }
+.my-story { margin-top: clamp(2.5rem, 7vw, 5rem); border-top: 1px solid var(--line-strong); padding-top: clamp(1.65rem, 5vw, 3rem); }
+.story-chapter { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(1.5rem, 5vw, 4rem); padding: clamp(1.5rem, 4vw, 2.75rem) 0; }
+.story-chapter + .story-chapter { border-top: 1px solid var(--line); }
+.story-copy h3 { margin: 0; color: var(--ink); font: 600 clamp(1.45rem, 3vw, 2.15rem)/1.15 var(--font-display); }
+.story-copy p { max-width: 54ch; line-height: 1.65; margin: .9rem 0; }
+.story-copy a { font-weight: 650; }
+.story-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.story-photos-wide { grid-template-columns: 1fr; }
+.story-photos figure { margin: 0; padding: .45rem; background: var(--scrap); border: 1px solid var(--line); }
+.story-photos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--sage); }
+.story-photos-wide img { aspect-ratio: auto; }
+.story-photos figcaption { margin: .4rem .1rem .15rem; color: var(--text-soft); font-size: .85rem; }
+@media (max-width: 700px) {
+  .about-intro, .story-chapter { grid-template-columns: 1fr; }
+  .intro-portrait { max-width: 460px; max-height: none; }
+}
+@media (max-width: 520px) {
+  .photo-grid { grid-template-columns: 1fr; }
+}
