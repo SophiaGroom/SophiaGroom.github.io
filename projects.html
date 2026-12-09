@@ -47,7 +47,6 @@
                         loading="lazy"
                     ></iframe>
                     <div class="game-embed-actions">
-                        <button class="button button-solid" type="button" data-fullscreen-frame="election-day-frame" data-fullscreen-message="election-day-fullscreen">Enter fullscreen</button>
                         <a class="button button-ghost game-open-link" href="games/election-day/index.html?v=type-20261206" target="_blank" rel="noopener noreferrer">Open game page</a>
                         <a class="button button-ghost game-open-link" href="https://mdp07.itch.io/snackramento-election-day">View on itch.io</a>
                     </div>
@@ -71,7 +70,6 @@
                             loading="lazy"
                         ></iframe>
                         <div class="game-embed-actions">
-                            <button class="button button-solid" type="button" data-fullscreen-frame="rage-room-frame" data-fullscreen-message="rage-room-fullscreen">Enter fullscreen</button>
                             <a class="button button-ghost game-open-link" href="games/rage-room/index.html?v=muted" target="_blank" rel="noopener noreferrer">Open game page</a>
                         </div>
                     </div>
@@ -122,25 +120,5 @@
     </footer>
 
     <script src="script.js" defer></script>
-    <script>
-      document.querySelectorAll("[data-fullscreen-frame]").forEach((button) => {
-        button.addEventListener("click", async () => {
-          const frame = document.getElementById(button.dataset.fullscreenFrame);
-          const requestFullscreen =
-            frame.requestFullscreen || frame.webkitRequestFullscreen || frame.msRequestFullscreen;
-
-          if (requestFullscreen) {
-            try {
-              await requestFullscreen.call(frame);
-              return;
-            } catch (error) {
-              // Fall back to the Unity player's fullscreen handler.
-            }
-          }
-
-          frame.contentWindow?.postMessage(button.dataset.fullscreenMessage, window.location.origin);
-        });
-      });
-    </script>
 </body>
 </html>
