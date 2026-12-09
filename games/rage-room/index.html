@@ -49,6 +49,26 @@
       </div>
     </div>
     <script>
+      // Keep Unity's audio clock running while silencing this player's output.
+      const NativeAudioContext = window.AudioContext || window.webkitAudioContext;
+      if (NativeAudioContext) {
+        class MutedAudioContext extends NativeAudioContext {
+          constructor(...args) {
+            super(...args);
+            this.mutedOutput = this.createGain();
+            this.mutedOutput.gain.value = 0;
+            this.mutedOutput.connect(super.destination);
+          }
+
+          get destination() {
+            return this.mutedOutput || super.destination;
+          }
+        }
+
+        window.AudioContext = MutedAudioContext;
+        if (window.webkitAudioContext) window.webkitAudioContext = MutedAudioContext;
+      }
+
       var container = document.querySelector("#unity-container");
       var canvas = document.querySelector("#unity-canvas");
       var loadingBar = document.querySelector("#unity-loading-bar");
